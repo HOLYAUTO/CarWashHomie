@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BUSINESS, closedDaysLabel, hoursLabel } from "@/lib/constants";
+import { BUSINESS, MAP, closedDaysLabel, hoursLabel } from "@/lib/constants";
 
 const info = [
   {
@@ -61,13 +61,6 @@ const access = [
   },
 ];
 
-// 住所からGoogle Mapを表示（座標のハードコードではなく実住所をジオコーディングさせる）
-const MAP_QUERY = encodeURIComponent(
-  `〒${BUSINESS.postalCode} ${BUSINESS.addressLine}`,
-);
-const MAP_EMBED_SRC = `https://maps.google.com/maps?q=${MAP_QUERY}&hl=ja&z=16&output=embed`;
-const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`;
-
 export default function Access() {
   return (
     <section
@@ -110,7 +103,7 @@ export default function Access() {
             <div className="relative rounded-2xl overflow-hidden border border-sunset/20 shadow-clinic">
               <div className="aspect-[4/3] lg:aspect-[16/10]">
                 <iframe
-                  src={MAP_EMBED_SRC}
+                  src={MAP.embed}
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -214,7 +207,7 @@ export default function Access() {
 
             {/* CTA */}
             <a
-              href={MAP_DIRECTIONS_URL}
+              href={MAP.directions}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-center gap-3 w-full px-6 py-4 rounded-full bg-sunset-gradient text-midnight font-bold shadow-chrome hover:shadow-sunset-glow transition-all hover:scale-105"

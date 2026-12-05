@@ -30,7 +30,7 @@ export const TOP_FAQS: FaqItem[] = [
   },
   {
     question: "さいたま市・岩槻周辺でボディコーティングを依頼できるお店はありますか？",
-    answer: `${ADDRESS}の${NAME}で承っています。東北自動車道「岩槻IC」から車で約10分、店舗前に駐車スペースがあり、さいたま市内をはじめ埼玉県内各地からご来店いただけます。`,
+    answer: `${ADDRESS}の${NAME}で承っています。東北自動車道「岩槻IC」から車で約10分、店舗前に駐車スペースがあり、さいたま市内・埼玉県内はもちろん、県外・遠方からのご来店も大歓迎です（施工は原則として店舗で行います）。`,
   },
   {
     question: `${NAME}ではどんな施術を受けられますか？`,
@@ -97,6 +97,14 @@ export const ACCESS_FAQS: FaqItem[] = [
     question: "電車で行くことはできますか？",
     answer: `${NAME}へは、東武アーバンパークライン「岩槻駅」からお車で約10分です。`,
   },
+  {
+    question: "出張施工はしていますか？",
+    answer: `${NAME}の施工は、原則として${ADDRESS}の店舗で行っています。出張施工は状況によってお受けできる場合がありますので、まずはご相談ください。県外・遠方からのご来店も大歓迎です。`,
+  },
+  {
+    question: "埼玉県外や遠方からでもお願いできますか？",
+    answer: `はい、${NAME}は県外・遠方からのご来店も大歓迎です。東北自動車道「岩槻IC」から車で約10分、店舗前に大型車も停められる駐車スペースがあります。施工期間はメニューによって異なりますので、お車のお預け・お引き取りの日時はご予約時にご相談ください。`,
+  },
 ];
 
 export const RESERVATION_FAQS: FaqItem[] = [
@@ -141,7 +149,7 @@ export function brandFaqs(brands: Brand[]): FaqItem[] {
     },
     {
       question: "埼玉県内でAdam's Polishesの正規施工を受けられる店舗はどこですか？",
-      answer: `${BUSINESS.addressLine}の${NAME}が、Adam's Polishesの埼玉施工代理店です。岩槻ICから車で約10分、駐車場完備で埼玉県内各地からご来店いただけます。`,
+      answer: `${BUSINESS.addressLine}の${NAME}が、Adam's Polishesの埼玉施工代理店です。岩槻ICから車で約10分、駐車場完備で、埼玉県内はもちろん県外・遠方からのご来店も大歓迎です。`,
     },
     {
       question: "ブランドごとの使い分けはどう決まりますか？",

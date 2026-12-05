@@ -2,7 +2,7 @@ import Services from "@/components/Services";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FaqJsonLd from "@/components/FaqJsonLd";
 import FaqSection from "@/components/FaqSection";
-import { pageMetadata } from "@/lib/constants";
+import { SITE, pageMetadata } from "@/lib/constants";
 import {
   getBodyCoatings,
   getWashServices,
@@ -16,6 +16,8 @@ import {
   groupMenuNotes,
 } from "@/lib/content";
 import { menuFaqs } from "@/lib/faqs";
+import PageJsonLd from "@/components/PageJsonLd";
+import { SCHEMA_ID, menuCatalog } from "@/lib/schema";
 
 // Always reflect the latest menu edited in the admin panel.
 export const dynamic = "force-dynamic";
@@ -82,6 +84,20 @@ export default async function MenuPage() {
         b2bServices={b2bServices}
         brands={brands}
         notes={groupMenuNotes(menuNotes)}
+      />
+      {/* Prices as Offer/Service, attached to the business by @id. */}
+      <PageJsonLd
+        data={{
+          "@type": SITE.businessType,
+          "@id": SCHEMA_ID.business,
+          hasOfferCatalog: menuCatalog({
+            bodyCoatings,
+            interiorCoatings,
+            interiorOptions,
+            glassCoatings,
+            wheelCoatings,
+          }),
+        }}
       />
       <FaqJsonLd faqs={faqs} />
       <FaqSection faqs={faqs} heading="施術メニューについてのご質問" />

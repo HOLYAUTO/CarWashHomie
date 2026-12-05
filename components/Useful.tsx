@@ -81,6 +81,10 @@ export default function Useful({ articles }: { articles: UsefulArticle[] }) {
                   <img
                     src={article.image_url}
                     alt={article.title}
+                    /* First image may be above the fold; the rest load
+                       as the reader scrolls. */
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    decoding="async"
                     className="w-full rounded-xl mb-5 border border-midnight/10"
                   />
                 )}

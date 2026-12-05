@@ -92,7 +92,13 @@ export const FORM_SCHEMAS: Record<string, FormSchema> = {
         placeholder: "new-year-holidays（任意）",
         help: "記事ページのURL（/news/○○）になります。半角英数字とハイフンのみ。空欄のまま保存すると自動で決まります。公開後は変更しないでください（変えると以前のURLが使えなくなります）。",
       },
-      { name: "body", label: "本文", type: "textarea", placeholder: "本文を入力…" },
+      {
+        name: "body",
+        label: "本文",
+        type: "textarea",
+        placeholder: "本文を入力…",
+        help: "見出し・箇条書き・表が使えます：「## 見出し」「### 小見出し」「- 箇条書き」「1. 番号付き」「**太字**」「[リンク文字](https://…)」、表は「| 項目 | 料金 |」の次の行に「|---|---|」。空行で段落が分かれます。",
+      },
       { name: "image_url", label: "画像", type: "image" },
       {
         name: "published_at",
@@ -197,7 +203,7 @@ export const FORM_SCHEMAS: Record<string, FormSchema> = {
         label: "本文",
         type: "textarea",
         placeholder: "本文を入力…",
-        help: "カードは閲覧ごとにランダムな場所へ自動で出現します（人・訪問ごとに違う場所）。特定の語に必ず出したいときだけ [表示テキスト](card:コード) と書くとそこに固定できます。",
+        help: "見出し・箇条書き・表が使えます：「## 見出し」「### 小見出し」「- 箇条書き」「1. 番号付き」「**太字**」「[リンク文字](https://…)」、表は「| 項目 | 料金 |」の次の行に「|---|---|」。空行で段落が分かれます。カードは閲覧ごとにランダムな場所へ自動で出現します（人・訪問ごとに違う場所）。特定の語に必ず出したいときだけ [表示テキスト](card:コード) と書くとそこに固定できます。",
       },
       { name: "image_url", label: "画像", type: "image" },
       {

@@ -1,3 +1,5 @@
+import { stripMarkdown } from "@/lib/markdown";
+
 /* Pure helpers for news / useful article URLs and summaries.
    Kept free of server imports so Client Components (the list cards)
    can use them without bundling the Supabase client. */
@@ -22,6 +24,8 @@ export function excerptOf(
   post: { excerpt?: string | null; body: string | null },
   max = 120,
 ): string {
-  const src = (post.excerpt || post.body || "").replace(/\s+/g, " ").trim();
+  const src = (post.excerpt || stripMarkdown(post.body))
+    .replace(/\s+/g, " ")
+    .trim();
   return src.length > max ? `${src.slice(0, max)}…` : src;
 }

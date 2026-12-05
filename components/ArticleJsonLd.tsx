@@ -1,4 +1,5 @@
-import { BUSINESS, SITE } from "@/lib/constants";
+import { SITE } from "@/lib/constants";
+import { SCHEMA_ID, directorRef, jsonLdHtml } from "@/lib/schema";
 
 /* BlogPosting structured data for a single news / useful post.
    The author is the shop's director (E-E-A-T: a named, qualified
@@ -31,20 +32,16 @@ export default function ArticleJsonLd({
     datePublished,
     dateModified: dateModified || datePublished,
     inLanguage: "ja",
-    author: {
-      "@type": "Person",
-      name: BUSINESS.operator,
-      jobTitle: BUSINESS.operatorTitle,
-      url: `${SITE.url}/doctor`,
-    },
-    publisher: { "@id": `${SITE.url}/#business` },
+    author: directorRef(),
+    publisher: { "@id": SCHEMA_ID.business },
+    isPartOf: { "@id": SCHEMA_ID.website },
   };
 
   return (
     <script
       type="application/ld+json"
       // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={jsonLdHtml(schema)}
     />
   );
 }

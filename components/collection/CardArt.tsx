@@ -70,6 +70,8 @@ export default function CardArt({
             <img
               src={card.image_url}
               alt={card.name}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 w-full h-full object-cover"
             />
           ) : revealed ? (

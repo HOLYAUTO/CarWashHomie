@@ -72,6 +72,15 @@ https://search.google.com/search-console → **プロパティを追加**。方�
 
 > データはリンク後から反映（サーチコンソール側は過去16か月分を参照可）。反映まで1〜2日かかることがあります。
 
+## ⑦ Bing Webmaster Tools に登録（任意・おすすめ）
+
+Bing の検索結果は ChatGPT の検索や Microsoft Copilot の回答元にも使われるため、AI 検索対策（LLMO）として登録しておくと有利です。
+
+1. https://www.bing.com/webmasters にアクセス
+2. **Google Search Console からインポート** を選ぶのが一番簡単（③の確認が済んでいれば、所有権とサイトマップがそのまま引き継がれる）
+3. 手動で登録する場合は **HTML メタタグ** を選び、`<meta name="msvalidate.01" content="...">` の **`content` の中身だけ** を Vercel の環境変数 `BING_SITE_VERIFICATION` に追加 → 再デプロイ → 「確認」
+4. サイトマップに `https://carwashhomies.com/sitemap.xml` を送信
+
 ---
 
 ## おすすめの追加設定（任意）
@@ -86,5 +95,5 @@ https://search.google.com/search-console → **プロパティを追加**。方�
 | ファイル | 内容 |
 |---|---|
 | `components/GoogleAnalytics.tsx` | gtag.js を読み込み（測定ID `G-JF9WTVBEL3`、本番のみ。`NEXT_PUBLIC_GA_ID` で上書き可） |
-| `app/layout.tsx` | 上記を公開ページに配置（`/admin` は除外）、`GOOGLE_SITE_VERIFICATION` があれば認証メタタグを出力 |
+| `app/layout.tsx` | 上記を公開ページに配置（`/admin` は除外）、`GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` があれば認証メタタグを出力 |
 | `components/PrivacyPolicy.tsx` | 「Cookie・アクセス解析」にGoogleアナリティクス利用・オプトアウト方法を明記（GA利用規約で必須） |

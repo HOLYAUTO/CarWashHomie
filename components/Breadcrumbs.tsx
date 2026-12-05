@@ -1,3 +1,4 @@
+import { jsonLdHtml } from "@/lib/schema";
 import { SITE } from "@/lib/constants";
 
 /* BreadcrumbList structured data — emits a JSON-LD breadcrumb
@@ -23,7 +24,7 @@ export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
     <script
       type="application/ld+json"
       // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={jsonLdHtml(schema)}
     />
   );
 }

@@ -29,7 +29,7 @@ const RARITY_WEIGHT: Record<string, number> = {
 /** Delimiters we won't cross or wrap — keeps the highlighted run readable. */
 const DELIM = /[\s、。，．・！？!?…「」『』（）()【】［］\[\]〈〉《》〜ー—–\-:：;；]/;
 
-function weightedPick(list: CollectibleCard[]): CollectibleCard {
+export function weightedPick(list: CollectibleCard[]): CollectibleCard {
   const w = list.map((c) => RARITY_WEIGHT[(c.rarity || "N").toUpperCase()] ?? 0.5);
   const sum = w.reduce((a, b) => a + b, 0) || 1;
   let r = Math.random() * sum;
@@ -41,7 +41,7 @@ function weightedPick(list: CollectibleCard[]): CollectibleCard {
 }
 
 /** Pick a short, delimiter-free run of the text to turn into the link. */
-function pickSpan(text: string): { start: number; end: number } | null {
+export function pickSpan(text: string): { start: number; end: number } | null {
   const runs: Array<[number, number]> = [];
   let i = 0;
   while (i < text.length) {
