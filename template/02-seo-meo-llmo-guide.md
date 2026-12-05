@@ -1075,7 +1075,7 @@ v2 時点で未対応だった項目は、このサイトで次のとおり対�
 | # | 項目 | 状況 | 実装 |
 |---|---|---|---|
 | 1 | 緯度経度・地図URL | ✅ | `BUSINESS.geo`（GBP の Plus Code を緯度経度に変換した値。推測値は入れない）、`MAP.place` |
-| 2 | 対応エリア | ✅ | `BUSINESS.areaServed`（市区町村を追加するだけ） |
+| 2 | 対応エリア・出張の有無 | ✅ | `BUSINESS.areaServed`（来店元の地域。出張しない店舗は「出張範囲」ではない）、`BUSINESS.visitPolicy`（出張の有無・遠方歓迎）→ FAQ・llms.txt・特商法表記。「出張しますか？」「県外からでも頼めますか？」は AI によく聞かれるので FAQ で明言する |
 | 3 | メニューの構造化データ | ✅ | `/menu` に `hasOfferCatalog`（`Offer` + `Service` + `PriceSpecification`）。料金文字列「198,000円〜」「33,000円〜77,000円」を `minPrice` / `maxPrice` に変換、「要相談」は価格なし |
 | 4 | 口コミの構造化データ | ⏸ 意図的に出さない | 自社サイト上の自社への口コミは Google のレビュー スニペット対象外（self-serving reviews）。GBP の口コミ獲得・返信を優先 |
 | 5 | 代表者の Person スキーマ | ✅ | 全ページの `@graph` に `Person`（`hasCredential`・`knowsAbout`・`sameAs`・`worksFor`）。`/doctor` は `ProfilePage`、記事の `author` も同じ `@id` を参照 |

@@ -37,7 +37,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
     summary: "車の美容外科 Car Wash Homies の概要・施術メニューの入口・よくある質問",
     priority: 1.0,
     changeFrequency: "weekly",
-    updated: "2026-10-02",
+    updated: "2026-12-05",
   },
   {
     path: "/concept",
@@ -127,7 +127,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
     summary: "所在地・営業時間・定休日・駐車場・車と電車でのアクセス",
     priority: 0.7,
     changeFrequency: "yearly",
-    updated: "2026-10-02",
+    updated: "2026-12-05",
   },
   {
     path: "/privacy",
@@ -143,7 +143,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
     summary: "事業者情報・支払方法・キャンセルについて",
     priority: 0.3,
     changeFrequency: "yearly",
-    updated: "2026-04-14",
+    updated: "2026-12-05",
   },
 ];
 

@@ -46,11 +46,16 @@ export const BUSINESS = {
     latitude: number;
     longitude: number;
   } | null,
-  /* Areas the shop serves — JSON-LD `areaServed`. Add neighbouring
-     cities here if customers regularly come from them. */
+  /* Service style: everything is done at the shop (no on-site /
+     mobile service), and customers from anywhere are welcome. Feeds
+     the FAQ, llms.txt and the 特商法 page. */
+  visitPolicy: "出張施工は行っていません（施工はすべて店舗で行います）。県外・遠方からのご来店も大歓迎です。",
+  /* Where customers come from — JSON-LD `areaServed`. Not a travel
+     radius: the shop does not travel (see visitPolicy). */
   areaServed: [
     { type: "City", name: "さいたま市" },
     { type: "State", name: "埼玉県" },
+    { type: "Country", name: "日本" },
   ] as const,
   /* One-line directions (IC / station / parking) — reused by llms.txt. */
   accessSummary:
