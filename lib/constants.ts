@@ -39,11 +39,13 @@ export const BUSINESS = {
   addressRegion: "埼玉県",
   addressLocality: "さいたま市岩槻区",
   streetAddress: "末田2421-2",
-  /* Latitude / longitude for JSON-LD `geo`. Copy them from the shop's
-     Google Business Profile (Google Maps → right-click the pin → the
-     first line is "lat, lng"). Left null until then: `geo` is simply
-     omitted rather than published with a guessed position. */
-  geo: null as { latitude: number; longitude: number } | null,
+  /* Latitude / longitude for JSON-LD `geo` — decoded from the shop's
+     Google Plus Code「WPHM+QC さいたま市、埼玉県」(8Q7XWPHM+QC, cell
+     centre, ±7 m). Set to null to omit `geo`. */
+  geo: { latitude: 35.929438, longitude: 139.733563 } as {
+    latitude: number;
+    longitude: number;
+  } | null,
   /* Areas the shop serves — JSON-LD `areaServed`. Add neighbouring
      cities here if customers regularly come from them. */
   areaServed: [
