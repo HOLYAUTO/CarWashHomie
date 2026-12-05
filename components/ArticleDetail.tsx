@@ -2,6 +2,8 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import ArticleBodyCards from "@/components/collection/ArticleBodyCards";
+import MarkdownBody from "@/components/MarkdownBody";
+import { parseMarkdown } from "@/lib/markdown";
 
 /* Single-post layout shared by /news/<slug> and /useful/<slug>.
    Server Component: the whole article is in the initial HTML so
@@ -126,6 +128,9 @@ export default function ArticleDetail({
             <img
               src={image}
               alt={title}
+              /* Hero image of the post = usually the LCP element. */
+              fetchPriority="high"
+              decoding="async"
               className="w-full rounded-xl mb-8 border border-sunset/10"
             />
           )}
@@ -139,10 +144,12 @@ export default function ArticleDetail({
           )}
 
           {body && (
-            <div
-              className={`text-sm md:text-base leading-loose whitespace-pre-wrap font-readable ${t.body}`}
-            >
-              {huntCards ? <ArticleBodyCards text={body} /> : body}
+            <div className={`text-sm md:text-base leading-loose font-readable ${t.body}`}>
+              {huntCards ? (
+                <ArticleBodyCards text={body} tone={theme} />
+              ) : (
+                <MarkdownBody blocks={parseMarkdown(body)} tone={theme} />
+              )}
             </div>
           )}
         </div>

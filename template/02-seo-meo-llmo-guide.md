@@ -1043,7 +1043,7 @@ RESEND_FROM=                     # 任意：送信元
 - [ ] `app/sitemap.ts`（DB の `updated_at` を使用、記事URLを自動追加、`revalidate` 付き）
 - [ ] 記事の個別ページ（`[slug]`）+ `ArticleJsonLd` + 3階層パンくず + 404 処理
 - [ ] `app/llms.txt/route.ts`
-- [ ] `scripts/gen-assets.mjs` で favicon / OGP 画像を生成
+- [ ] `scripts/gen-assets.mjs` で favicon / OGP 画像を生成、`lib/og-pages.json` + `scripts/gen-og-pages.mjs` でページ別 OGP 画像を生成
 - [ ] 日本語フォントは `preload: false` + 使用ウェイトのみ
 - [ ] 画像 alt、装飾 SVG の aria-hidden、フォームの label
 - [ ] アクセスページ：住所文字列で地図埋め込み・ルート案内リンク・駐車場・最寄りIC/駅
@@ -1068,20 +1068,29 @@ RESEND_FROM=                     # 任意：送信元
 
 ---
 
-## 9. 今後の改善候補（v2 でも未対応のもの）
+## 9. 追加の改善（v2 の未対応リスト → 対応状況）
 
-| # | 項目 | 現状 | 推奨 |
+v2 時点で未対応だった項目は、このサイトで次のとおり対応した（実装は 10 章）。
+
+| # | 項目 | 状況 | 実装 |
 |---|---|---|---|
-| 1 | 緯度経度 | 構造化データに座標なし | `geo: { "@type": "GeoCoordinates", latitude, longitude }` と `hasMap`（GBP の地図URL）を追加 |
-| 2 | 対応エリア | 未指定 | `areaServed` に市区町村を列挙（出張対応がある業種は特に） |
-| 3 | メニューの構造化データ | 未出力 | `/menu` に `OfferCatalog` / `Service` + `Offer`（価格）を出力 |
-| 4 | 口コミの構造化データ | 未出力 | 自社サイトに載せた自社への口コミ（LocalBusiness への `Review`/`AggregateRating`）は Google のレビュー スニペット対象外（self-serving reviews）。無理にマークアップせず、GBP の口コミ獲得・返信を優先 |
-| 5 | 代表者の Person スキーマ | `founder` に名前と資格のみ | `/doctor` に `Person`（`jobTitle`・`hasCredential`・`sameAs`・`worksFor` で `@id` 参照）を追加。記事の `author` からも同じ `@id` を参照 |
-| 6 | `WebSite` スキーマ | 未出力 | `WebSite`（`name`・`url`・`publisher` で `#business` 参照）を layout に追加 |
-| 7 | ページ別 OGP 画像 | 記事以外は共通の1枚 | 主要ページは個別 OGP 画像（`opengraph-image.tsx` で動的生成も可） |
-| 8 | 電話番号の国際表記 | 文字列置換で生成 | `BUSINESS.phoneIntl: "+81-48-606-4977"` として定数で持つ |
-| 9 | 記事本文の書式 | プレーンテキスト（改行のみ） | Markdown 対応にして本文中の h2・リスト・表を使えるようにする（AI にも構造が伝わる） |
-| 10 | llms-full.txt | 未設置 | 記事本文まで含めた `/llms-full.txt` を追加（記事数が増えてから） |
+| 1 | 緯度経度・地図URL | ✅ `hasMap` 出力済み／`geo` は座標を設定すると出力 | `BUSINESS.geo`（GBP の地図で確認した値を入れる。推測値は入れない）、`MAP.place` |
+| 2 | 対応エリア | ✅ | `BUSINESS.areaServed`（市区町村を追加するだけ） |
+| 3 | メニューの構造化データ | ✅ | `/menu` に `hasOfferCatalog`（`Offer` + `Service` + `PriceSpecification`）。料金文字列「198,000円〜」「33,000円〜77,000円」を `minPrice` / `maxPrice` に変換、「要相談」は価格なし |
+| 4 | 口コミの構造化データ | ⏸ 意図的に出さない | 自社サイト上の自社への口コミは Google のレビュー スニペット対象外（self-serving reviews）。GBP の口コミ獲得・返信を優先 |
+| 5 | 代表者の Person スキーマ | ✅ | 全ページの `@graph` に `Person`（`hasCredential`・`knowsAbout`・`sameAs`・`worksFor`）。`/doctor` は `ProfilePage`、記事の `author` も同じ `@id` を参照 |
+| 6 | `WebSite` スキーマ | ✅ | 全ページの `@graph` に `WebSite`（`publisher` → `#business`） |
+| 7 | ページ別 OGP 画像 | ✅ | `lib/og-pages.json` → `node scripts/gen-og-pages.mjs` で `public/og/*.png` を生成。`pageMetadata()` が自動で使う |
+| 8 | 電話番号の国際表記 | ✅ | `BUSINESS.phoneIntl` |
+| 9 | 記事本文の書式 | ✅ | `lib/markdown.ts`（見出し・リスト・表・太字・リンク。HTML は通さない）→ `components/MarkdownBody.tsx` |
+| 10 | llms-full.txt | ✅ | `/llms-full.txt`（llms.txt + 全記事の本文） |
+| 11 | カード受け取りページ | ✅ | `/c/[code]` を `noindex`（robots.txt で塞ぐと noindex が読まれないので塞がない） |
+| 12 | ブランドの構造化データ | ✅ | 管理画面のブランド（DB）から生成。llms.txt・/brands と常に一致 |
+| 13 | 記事画像の読み込み | ✅ | 一覧は2件目以降 `loading="lazy"`、記事ページの画像は `fetchPriority="high"` |
+| 14 | Bing Webmaster Tools | ✅ | `BING_SITE_VERIFICATION`（`msvalidate.01`）。Search Console からのインポートでも可 |
+
+**残っている改善候補**
+- 記事画像の `width` / `height`：アップロード時に縦横サイズを保存すれば、読み込み時のレイアウトずれ（CLS）をさらに抑えられる。
 
 ---
 
@@ -1096,7 +1105,12 @@ v2 の4項目は、このサイトに次のファイルで実装済み。他の�
 | 記事の個別ページ | `app/news/[slug]/page.tsx`・`app/useful/[slug]/page.tsx`・`components/ArticleDetail.tsx`・`components/ArticleJsonLd.tsx`・`lib/articles.ts` |
 | 記事の slug | DB：`supabase/migrations/20261002000000_add_article_slugs.sql`／管理画面：`lib/admin-forms.ts`（URL欄）・`lib/admin-resources.ts`（`prepareSlug()`） |
 | FAQ の一元管理・展開 | `lib/faqs.ts`・`components/FaqSection.tsx`（トップ・メニュー・ブランド・アクセス・予約） |
-| llms.txt | `app/llms.txt/route.ts` |
+| llms.txt | `lib/llms.ts`（本文の組み立て）・`app/llms.txt/route.ts` |
+| llms-full.txt | `app/llms-full.txt/route.ts` |
+| 構造化データの共通化（`@graph`） | `lib/schema.ts`（店舗・WebSite・院長 Person・メニューの OfferCatalog）→ `components/JsonLd.tsx`・`components/PageJsonLd.tsx` |
+| ページ別 OGP 画像 | `lib/og-pages.json`・`scripts/gen-og-pages.mjs`・`public/og/`・`lib/constants.ts`（`ogImageFor()`） |
+| 記事の Markdown | `lib/markdown.ts`・`components/MarkdownBody.tsx`・`components/collection/ArticleBodyCards.tsx` |
+| カードページの noindex | `app/c/[code]/layout.tsx` |
 
 **slug まわりの仕様**
 - URL は `/news/<slug>`・`/useful/<slug>`。slug がない記事は ID で表示し、slug があるのに ID の URL で来たら slug の URL へ 308 リダイレクト（URL を1つに統一）。

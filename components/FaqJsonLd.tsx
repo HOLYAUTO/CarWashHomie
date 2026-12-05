@@ -1,3 +1,5 @@
+import { jsonLdHtml } from "@/lib/schema";
+
 export type FaqItem = { question: string; answer: string };
 
 /* FAQPage structured data — lets search engines render FAQ rich
@@ -24,7 +26,7 @@ export default function FaqJsonLd({ faqs }: { faqs: FaqItem[] }) {
     <script
       type="application/ld+json"
       // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={jsonLdHtml(schema)}
     />
   );
 }

@@ -135,12 +135,19 @@ export const metadata: Metadata = {
     address: true,
     email: true,
   },
-  /* Google Search Console ownership (HTML tag method). Set
-     GOOGLE_SITE_VERIFICATION to the `content` value of the
-     <meta name="google-site-verification"> tag Search Console shows. */
-  ...(process.env.GOOGLE_SITE_VERIFICATION && {
-    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
-  }),
+  /* Search-engine ownership (HTML tag method). Set the env vars to the
+     `content` value of the tag each console shows:
+     - GOOGLE_SITE_VERIFICATION → <meta name="google-site-verification">
+     - BING_SITE_VERIFICATION   → <meta name="msvalidate.01">
+       (Bing Webmaster Tools; Bing also feeds ChatGPT search / Copilot) */
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION && {
+      google: process.env.GOOGLE_SITE_VERIFICATION,
+    }),
+    ...(process.env.BING_SITE_VERIFICATION && {
+      other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION },
+    }),
+  },
 };
 
 export default function RootLayout({
