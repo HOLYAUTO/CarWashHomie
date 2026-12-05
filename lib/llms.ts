@@ -41,7 +41,7 @@ export async function llmsLines(): Promise<string[]> {
     `- 業種: ${SITE.businessCategory}`,
     `- 所在地: 〒${BUSINESS.postalCode} ${BUSINESS.addressLine}`,
     `- アクセス: ${BUSINESS.accessSummary}`,
-    `- 出張施工: ${BUSINESS.visitPolicy}`,
+    `- 施工場所: ${BUSINESS.visitPolicy}`,
     `- 営業時間: ${hoursLabel}`,
     `- 定休日: ${closedDaysLabel()}`,
     `- 電話: ${BUSINESS.phone}`,

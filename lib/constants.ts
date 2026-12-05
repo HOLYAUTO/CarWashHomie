@@ -46,12 +46,13 @@ export const BUSINESS = {
     latitude: number;
     longitude: number;
   } | null,
-  /* Service style: everything is done at the shop (no on-site /
-     mobile service), and customers from anywhere are welcome. Feeds
+  /* Service style: work is done at the shop as a rule (on-site work
+     only case by case, on request), and customers from anywhere are
+     welcome. Feeds
      the FAQ, llms.txt and the 特商法 page. */
-  visitPolicy: "出張施工は行っていません（施工はすべて店舗で行います）。県外・遠方からのご来店も大歓迎です。",
+  visitPolicy: "施工は原則として店舗で行います（出張施工は状況によりご相談可）。県外・遠方からのご来店も大歓迎です。",
   /* Where customers come from — JSON-LD `areaServed`. Not a travel
-     radius: the shop does not travel (see visitPolicy). */
+     radius: the shop does not travel as a rule (see visitPolicy). */
   areaServed: [
     { type: "City", name: "さいたま市" },
     { type: "State", name: "埼玉県" },
