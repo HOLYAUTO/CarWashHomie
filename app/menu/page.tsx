@@ -24,12 +24,13 @@ export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 
 export const metadata = pageMetadata({
-  title: "施術メニュー",
+  title: "カーコーティングの料金・施術メニュー",
   description:
-    "ボディコーティング・内装コーティング・ガラス／ホイールコーティングの料金一覧。車両ごとに最適な施術計画をご提案します。",
+    "さいたま市岩槻区のカーコーティング料金表。ボディ・ガラス・ホイール・内装コーティング、車内クリーニングの料金と施工日数の目安を掲載。お車の状態を診断し、最適なプランをご提案します。",
   path: "/menu",
   keywords: [
     "施術メニュー",
+    "カーコーティング",
     "コーティング料金",
     "ボディコーティング",
     "内装コーティング",
@@ -64,7 +65,7 @@ export default async function MenuPage() {
   ]);
 
   // Prices / durations in the answers come from the live price table.
-  const faqs = menuFaqs(bodyCoatings);
+  const faqs = menuFaqs(bodyCoatings, washServices);
 
   return (
     <div className="pt-20">

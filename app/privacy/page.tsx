@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/constants";
 export const metadata = pageMetadata({
   title: "プライバシーポリシー",
   description:
-    "車の美容外科 Car Wash Homies のプライバシーポリシー。お客様の個人情報の取得・利用目的・第三者提供・開示請求等の取り扱いについて。",
+    "車の美容外科 のプライバシーポリシー。お客様の個人情報の取得・利用目的・第三者提供・開示請求等の取り扱いについて。",
   path: "/privacy",
   keywords: ["プライバシーポリシー", "個人情報保護方針"],
 });

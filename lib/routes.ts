@@ -34,7 +34,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
   {
     path: "/",
     title: "トップ",
-    summary: "車の美容外科 Car Wash Homies の概要・施術メニューの入口・よくある質問",
+    summary: "車の美容外科 の概要・施術メニューの入口・よくある質問",
     priority: 1.0,
     changeFrequency: "weekly",
     updated: "2026-12-05",

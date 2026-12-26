@@ -12,6 +12,7 @@ import {
   getBrands,
   getNewsPosts,
   getUsefulArticles,
+  getWashServices,
 } from "@/lib/content";
 
 /* /llms.txt — a plain-Markdown briefing for LLM answer engines
@@ -23,8 +24,9 @@ import {
 
 /** Lines of /llms.txt (also the head of /llms-full.txt). */
 export async function llmsLines(): Promise<string[]> {
-  const [coatings, brands, news, useful] = await Promise.all([
+  const [coatings, washes, brands, news, useful] = await Promise.all([
     getBodyCoatings(),
+    getWashServices(),
     getBrands(),
     getNewsPosts(),
     getUsefulArticles(),
@@ -58,7 +60,7 @@ export async function llmsLines(): Promise<string[]> {
     "",
     "## よくある質問",
     "",
-    ...allFaqs(coatings, brands).flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
+    ...allFaqs(coatings, washes, brands).flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
   ];
 
   if (useful.length > 0) {

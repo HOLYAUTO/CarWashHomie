@@ -71,7 +71,7 @@ export default function PrivacyPolicy() {
             プライバシーポリシー
           </h1>
           <p className="text-midnight/60 text-sm tracking-wide font-readable leading-relaxed max-w-2xl mx-auto">
-            車の美容外科 Car Wash Homies（以下「当院」）は、
+            車の美容外科（以下「当院」）は、
             ご来院いただくすべての皆さまの個人情報を適切に取り扱うため、
             以下のとおりプライバシーポリシーを定めます。
           </p>

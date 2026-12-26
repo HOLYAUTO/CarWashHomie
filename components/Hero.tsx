@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { BUSINESS } from "@/lib/constants";
+import { BUSINESS, SITE } from "@/lib/constants";
 
 export default function Hero() {
   return (
@@ -73,6 +73,9 @@ export default function Hero() {
             <span className="font-pixel-jp text-cream text-3xl md:text-5xl lg:text-6xl">車の</span>
             <span className="candy-90s-text retro-italic">美容外科</span>
           </h1>
+          <p className="mt-4 text-chrome/80 text-sm md:text-base tracking-wider">
+            {SITE.heroLead}
+          </p>
           <div className="mt-4 flex items-center justify-center gap-4">
             <span className="h-[1px] w-12 bg-chrome/30" />
             <span className="font-pixel text-chrome/60 text-[8px] tracking-[0.3em] uppercase">

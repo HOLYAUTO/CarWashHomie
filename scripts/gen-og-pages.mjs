@@ -81,7 +81,7 @@ function svgFor({ title, sub }) {
   <rect width="${W}" height="${H}" fill="url(#glow)"/>
   <rect x="0" y="0" width="${W}" height="10" fill="url(#bar)"/>
   <rect x="0" y="${H - 10}" width="${W}" height="10" fill="url(#bar)"/>
-  <text x="${PAD}" y="170" font-family="${FONT}" font-size="30" fill="${SUNSET}" letter-spacing="4">車の美容外科 Car Wash Homies</text>
+  <text x="${PAD}" y="170" font-family="${FONT}" font-size="30" fill="${SUNSET}" letter-spacing="4">車の美容外科</text>
   <rect x="${PAD}" y="196" width="90" height="4" fill="${SUNSET}"/>
   <text x="${PAD}" y="${titleY}" font-family="${FONT}" font-size="${titleSize}" font-weight="bold" fill="${CREAM}">${esc(title)}</text>
   ${subLines

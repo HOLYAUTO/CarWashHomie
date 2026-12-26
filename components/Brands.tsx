@@ -62,7 +62,7 @@ export default function Brands({
               ほか取扱いブランド
             </h1>
             <p className="text-midnight/70 leading-relaxed max-w-2xl mx-auto font-readable">
-              車の美容外科 Car Wash Homies（埼玉県さいたま市岩槻区）は、
+              車の美容外科（埼玉県さいたま市岩槻区）は、
               Adam&apos;s Polishesの埼玉施工代理店です。
               {brandsIntroSentence(brands)}
             </p>
