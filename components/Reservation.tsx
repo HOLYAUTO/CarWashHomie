@@ -79,7 +79,7 @@ export default function Reservation() {
       vehicle || "車種未入力"
     }`;
     const mailtoBody = [
-      "車の美容外科 Car Wash Homies お問い合わせフォーム",
+      "車の美容外科 お問い合わせフォーム",
       "─────────────────────",
       `お名前     : ${name}`,
       `フリガナ   : ${nameKana}`,

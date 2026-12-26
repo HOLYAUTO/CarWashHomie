@@ -7,7 +7,7 @@ import { BUSINESS, closedDaysLabel, hoursLabel } from "@/lib/constants";
 const rows = [
   {
     label: "販売事業者名",
-    value: BUSINESS.nameJa,
+    value: BUSINESS.nameFull,
   },
   {
     label: "運営責任者",

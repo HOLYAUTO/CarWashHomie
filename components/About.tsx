@@ -59,7 +59,7 @@ export default function About() {
                   車の美容外科
                 </div>
                 <div className="text-[10px] tracking-[0.2em] text-sunset uppercase font-pixel">
-                  Car Wash Homies
+                  Automotive Aesthetic Clinic
                 </div>
               </div>
             </div>

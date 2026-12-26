@@ -17,7 +17,7 @@ import {
   closedDaysLabel,
   hoursLabel,
 } from "@/lib/constants";
-import type { Brand, BodyCoating } from "@/lib/content";
+import type { Brand, BodyCoating, WashService } from "@/lib/content";
 import { brandChoiceList, brandRosterLead } from "@/lib/brand-copy";
 
 const NAME = BUSINESS.nameJa;
@@ -42,9 +42,32 @@ export const TOP_FAQS: FaqItem[] = [
   },
 ];
 
+/** 手洗い洗車 FAQ, from the published wash menu. Returns nothing when no
+    hand wash is published. The "coating customers first" sentence
+    appears only while the menu text itself says so (「優先」). */
+function washFaqs(washes: WashService[]): FaqItem[] {
+  const textOf = (w: WashService) =>
+    [w.name, w.subtitle, w.description, w.note, w.tag].filter(Boolean).join(" ");
+  const wash = washes.find((w) => textOf(w).includes("手洗い洗車"));
+  if (!wash) return [];
+  const price = wash.price ? `${wash.price}で` : "";
+  const priority = textOf(wash).includes("優先")
+    ? "コーティング施工のお客様を優先しているため、初めての方はご予約を取りにくい場合があります。お早めにご相談ください。"
+    : "ご予約の空き状況はお気軽にお問い合わせください。";
+  return [
+    {
+      question: "岩槻で手洗い洗車だけをお願いできますか？",
+      answer: `さいたま市岩槻区の${NAME}では、オーナーによる手洗い洗車を${price}承っています。${priority}`,
+    },
+  ];
+}
+
 /* Built from the live body-coating plans so prices and durations in
    the answers always match the price table on /menu. */
-export function menuFaqs(coatings: BodyCoating[]): FaqItem[] {
+export function menuFaqs(
+  coatings: BodyCoating[],
+  washes: WashService[],
+): FaqItem[] {
   const label = (c: BodyCoating) =>
     c.class_label ? `${c.name}（${c.class_label}）` : c.name;
   const priced = coatings.filter((c) => c.price);
@@ -76,6 +99,7 @@ export function menuFaqs(coatings: BodyCoating[]): FaqItem[] {
       question: "ボディ以外のコーティングにも対応していますか？",
       answer: `はい。${NAME}では内装コーティング・ガラスコーティング・ホイールコーティングにも対応しています。料金は施術メニューページの各料金表をご覧ください。`,
     },
+    ...washFaqs(washes),
   );
   return faqs;
 }
@@ -134,7 +158,7 @@ export function brandFaqs(brands: Brand[]): FaqItem[] {
   return [
     {
       question:
-        "車の美容外科 Car Wash Homiesは「Adam's Polishes」の埼玉施工代理店ですか？",
+        `${NAME}は「Adam's Polishes」の埼玉施工代理店ですか？`,
       answer:
         "はい。埼玉県さいたま市岩槻区を拠点に、Adam's Polishes 埼玉 施工代理店としてAdam's Polishes製品を使用したボディコーティング・ディテーリング施工を行っております。",
     },
@@ -161,11 +185,15 @@ export function brandFaqs(brands: Brand[]): FaqItem[] {
 }
 
 /** Every FAQ on the site (duplicates removed) — for llms.txt. */
-export function allFaqs(coatings: BodyCoating[], brands: Brand[]): FaqItem[] {
+export function allFaqs(
+  coatings: BodyCoating[],
+  washes: WashService[],
+  brands: Brand[],
+): FaqItem[] {
   const seen = new Set<string>();
   return [
     ...TOP_FAQS,
-    ...menuFaqs(coatings),
+    ...menuFaqs(coatings, washes),
     ...brandFaqs(brands),
     ...ACCESS_FAQS,
     ...RESERVATION_FAQS,

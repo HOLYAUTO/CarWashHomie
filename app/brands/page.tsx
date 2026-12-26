@@ -16,7 +16,7 @@ export async function generateMetadata() {
   const brands = await getBrands();
   return pageMetadata({
     title: "Adam's Polishes 埼玉 施工代理店｜取扱いブランド",
-    description: `車の美容外科 Car Wash Homiesは埼玉県さいたま市岩槻区の「Adam's Polishes 埼玉 施工代理店」。${brandsMetaSentence(brands)}`,
+    description: `車の美容外科は埼玉県さいたま市岩槻区の「Adam's Polishes 埼玉 施工代理店」。${brandsMetaSentence(brands)}`,
     path: "/brands",
     keywords: [
       "Adam's Polishes 埼玉",

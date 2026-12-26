@@ -17,9 +17,17 @@ export const WEEKDAYS = [
 export type Weekday = (typeof WEEKDAYS)[number]["en"];
 
 export const BUSINESS = {
-  /* Human-facing name */
-  nameJa: "車の美容外科 Car Wash Homies",
+  /* Human-facing name — the ONLY name customers see (titles, body copy,
+     FAQ, footer, share cards). Showing both names side by side made
+     people think they were two different shops. */
+  nameJa: "車の美容外科",
+  /* Alias. Search engines get it through JSON-LD `alternateName`;
+     /access shows it once in 会社概要, because structured data has to
+     match something visible on the site. */
   nameEn: "Car Wash Homies",
+  nameEnKana: "カーウォッシュホーミーズ",
+  /* Full name for the legal notice (特商法) and JSON-LD `legalName`. */
+  nameFull: "車の美容外科 Car Wash Homies",
   tagline: "車の寿命を延ばし、価値を守る",
 
   /* Contact */
@@ -140,11 +148,14 @@ export const SITE = {
   businessCategory: "ボディコーティング・カーディテーリング専門店",
   /** Top-page title: 「地域＋業種 | 店名」. */
   defaultTitle:
-    "さいたま市のボディコーティング専門店 | 車の美容外科 Car Wash Homies",
+    "さいたま市岩槻区のカーコーティング専門店 | 車の美容外科",
+  /** One line under the hero heading: 地域＋業種 for first-time visitors. */
+  heroLead: "さいたま市岩槻区のカーコーティング・磨き専門店",
   /** Site-wide <meta name="keywords">. */
   keywords: [
     "車の美容外科",
     "カーウォッシュホーミーズ",
+    "カーコーティング",
     "コーティング",
     "洗車",
     "ディテーリング",
@@ -153,7 +164,7 @@ export const SITE = {
     "ガラスコーティング",
   ],
   description:
-    "埼玉県さいたま市でボディコーティングをお考えなら「車の美容外科 Car Wash Homies」へ。ただのコーティング屋さんではなく、お車の塗装状態や使用環境を診断し、1台1台に最適な施術をご提案。愛車の寿命を延ばし価値を守るプロの技術をご体感ください。",
+    "埼玉県さいたま市岩槻区のカーコーティング専門店「車の美容外科」。二級自動車整備士が塗装状態を診断し、ボディ・ガラス・ホイール・内装のコーティングや磨きを1台ごとにご提案します。無料カウンセリング受付中。岩槻ICから車で約10分。",
   ogImage: "/og-image.png",
   locale: "ja_JP",
 } as const;

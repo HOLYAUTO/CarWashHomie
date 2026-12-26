@@ -11,7 +11,7 @@ export const fetchCache = "force-no-store";
 export const metadata = pageMetadata({
   title: "お知らせ",
   description:
-    "車の美容外科 Car Wash Homies の最新お知らせ・キャンペーン・営業案内。",
+    "車の美容外科 の最新お知らせ・キャンペーン・営業案内。",
   path: "/news",
   keywords: ["お知らせ", "ニュース", "キャンペーン", "さいたま市", "岩槻"],
 });

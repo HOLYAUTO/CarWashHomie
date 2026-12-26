@@ -11,7 +11,7 @@ export const fetchCache = "force-no-store";
 export const metadata = pageMetadata({
   title: "お役立ち情報",
   description:
-    "洗車・コーティング・メンテナンスにまつわる豆知識やお手入れのコツを、車の美容外科 Car Wash Homies がお届けします。",
+    "洗車・コーティング・メンテナンスにまつわる豆知識やお手入れのコツを、車の美容外科 がお届けします。",
   path: "/useful",
   keywords: [
     "お役立ち情報",

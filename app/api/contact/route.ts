@@ -73,7 +73,7 @@ export async function POST(req: Request) {
   const subject = `【お問い合わせ】${data.name} 様 / ${data.vehicle}`;
 
   const lines = [
-    "車の美容外科 Car Wash Homies お問い合わせフォーム",
+    "車の美容外科 お問い合わせフォーム",
     "─────────────────────",
     `お名前     : ${data.name ?? ""}`,
     `フリガナ   : ${data.nameKana ?? ""}`,

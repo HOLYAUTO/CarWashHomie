@@ -110,7 +110,7 @@ export default function Access() {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="車の美容外科 Car Wash Homies アクセスマップ"
+                  title={`${BUSINESS.nameJa} アクセスマップ`}
                   className="w-full h-full"
                 />
               </div>
@@ -119,7 +119,7 @@ export default function Access() {
               <div className="absolute top-4 left-4 px-4 py-2 rounded-full bg-midnight/80 border border-sunset/30 backdrop-blur-sm flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-sunset animate-pulse" />
                 <span className="text-sunset text-xs font-bold tracking-wider">
-                  車の美容外科 Car Wash Homies
+                  {BUSINESS.nameJa}
                 </span>
               </div>
             </div>
@@ -262,7 +262,7 @@ export default function Access() {
           <div className="max-w-3xl mx-auto">
             <dl className="grid grid-cols-1 md:grid-cols-[11rem_1fr] gap-x-6 gap-y-0 text-sm">
               {[
-                { label: "院名", value: BUSINESS.nameJa },
+                { label: "院名", value: `${BUSINESS.nameJa}（英語名：${BUSINESS.nameEn}）` },
                 { label: "院長（代表者）", value: `${BUSINESS.operator}（${BUSINESS.operatorTitle}）` },
                 { label: "所在地", value: `〒${BUSINESS.postalCode} ${BUSINESS.addressLine}` },
                 { label: "登録番号", value: BUSINESS.registrationNumber },
